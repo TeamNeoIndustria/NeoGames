@@ -28,6 +28,7 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate
 }
 
 base {
@@ -139,6 +140,15 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    implementation files("libs/neolib-${neolib_version}.jar")
+
+    implementation 'com.squareup.okhttp3:okhttp:5.3.2'
+    additionalRuntimeClasspath 'com.squareup.okhttp3:okhttp:5.3.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.1'
+    additionalRuntimeClasspath 'com.fasterxml.jackson.core:jackson-databind:2.21.1'
+
+    implementation(jarJar("com.tterrag.registrate:Registrate:${registrate_version}"))
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
