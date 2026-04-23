@@ -11,11 +11,11 @@ public class ClientPayloads {
     public static void register(RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1");
 
-        registrar.executesOn(HandlerThread.MAIN);
+        registrar.executesOn(HandlerThread.NETWORK);
         registrar.playBidirectional(
                 GamePacket.TYPE,
                 GamePacket.STREAM_CODEC,
-                ClientPayloadHandler::handleGamePacket
+                ClientPayloadHandler::handleGamePacketEvent
         );
     }
 }

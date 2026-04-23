@@ -27,6 +27,10 @@ public class ClientGameManager {
     public static void setGuiActive(boolean isActive) {
         game.setActive(isActive);
 
+        if (isActive) {
+            return;
+        }
+
         GameData gameData = new GameData(game);
         GamePacket gamePacket = new GamePacket(gameData);
 

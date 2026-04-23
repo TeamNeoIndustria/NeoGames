@@ -9,8 +9,15 @@ import xyz.neonetwork.neogames.common.packets.game.GamePacket;
 
 public class ClientPayloadHandler {
     @OnlyIn(Dist.CLIENT)
-    public static void handleGamePacket(final GamePacket gamePacket, final IPayloadContext context) {
-        ClientGameManager.setGame(gamePacket.gameData().getGame());
-        GameGui.openGui(gamePacket.gameData().getGame());
+    public static void handleGamePacketEvent(final GamePacket gamePacket, final IPayloadContext context) {
+        // Singleplayer Patch. Sometimes this function is ran on the server thread when not supposed too.
+        if (Thread.currentThread().getName().equals("Server thread")) {
+            return;
+        }
+
+        context.enqueueWork(() -> {
+            ClientGameManager.setGame(gamePacket.gameData().getGame());
+            GameGui.openGui(ClientGameManager.getGame());
+        });
     }
 }
